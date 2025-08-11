@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amarante&family=Bebas+Neue&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Quicksand:wght@300..700&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="recipeproto.css">
+</head>
+<body>
+    <nav class="navbar">
+        <ul>
+            <li><i class="fa-solid fa-house"></i> Home</li>
+            <li><i class="fa-solid fa-utensils"></i> Recipes</li>
+            <li><i class="fa-solid fa-heart"></i> Favorites</li>
+            <li><i class="fa-solid fa-gear"></i><div class="dropdow"> <span class="dropdown">Settings</span></div></li>
+        </ul>
+    </nav>
+
+    <div class="main-content">
+        <header>
+            <div class="entity">
+                <nav class="searcher">
+                    <h1 class="head"> RECIPE FINDER</h1>
+                    <form>
+                        <input type="text" placeholder="search recipes" class="searchbox">
+                        <button type="submit" class="search">SEARCH</button>
+                    </form>
+                </nav>
+            </div>
+        </header>
+        <section>
+            <div class="recipecontainer"></div>
+            <div class="recipedets">
+                <button class="closebtn"><i class="fa-solid fa-circle-xmark"></i></button>
+                <div class="recipecontent"></div>
+            </div>
+        </section>
+    </div>
+    <script src="recipeproto.js"></script>
+</body>
+</html>

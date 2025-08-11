@@ -1,0 +1,309 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing:border-box;
+}
+body {
+    background-color: #f72463;
+    min-height: 100vh;
+}
+
+.searcher {
+    background-color: rgb(245, 202, 102);
+    font-family: "Nunito", sans-serif;
+    font-weight: 900;
+    display: flex;
+    flex-direction: row;
+    justify-content:space-between;
+    align-items: center; 
+    padding:20px 50px;
+}
+h1 {
+     font-size: 35px;
+     letter-spacing: 1.3px;
+}
+
+.head::first-letter {
+    font-size:80px;
+}
+
+.search {
+    border:3px solid rgb(14, 21, 10);
+    border-radius: 20px;
+    font-weight: 700;
+    padding:25px 50px;
+    margin:20px;
+    font-size: 20px;
+    background-color: #cf81f9;
+    cursor: pointer;
+    transition: 0.5s ease;
+}
+
+.search:hover {
+   background-color: #00246B;
+    color:#CADCFC;
+    scale: 1.1;
+}
+
+form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+input[type="text"] { /* Specific selector for text input */
+    height:32px;
+    width: 400px;
+    text-transform: capitalize;
+    font-size: 30px;
+    font-family: "Nunito", sans-serif;
+    font-style: italic;
+    flex-grow: 1;
+}
+.recipecontainer {
+    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+    grid-template-rows: auto;
+    gap: 40px;
+    font-size: 20px;
+    font-family: "Nunito", sans-serif;
+    margin:10px auto;
+    padding:20px;
+    place-items: center;
+}
+
+.recipe {
+  display: flex;
+  flex-direction: column;
+  background-color: aquamarine;
+  text-align: center;
+  border:4px solid rgb(14, 10, 10);
+  border-radius: 15px;
+  transition: 0.4s ease-in-out;
+  max-width: 350px;
+}
+
+.recipe:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 5px #fff,
+                0 0 10px #fff,
+                0 0 20px #fff,
+                0 0 30px #fff;
+}
+
+.loading {
+    font-family: "Nunito", sans-serif;
+    font-size: 4rem;
+    color: #0c0313;
+    text-align: center;
+    margin: 2rem 0;
+    font-style: italic;
+    font-weight: 750;
+}
+
+.dot {
+    opacity: 0;
+    animation: dotAnimation 1.5s infinite;
+    font-size: 30px;
+    color:rgb(246, 241, 241);
+    font-size: 150px;
+}
+
+.dot:nth-child(1) {
+    animation-delay: 0.3s;
+}
+
+.dot:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.dot:nth-child(3) {
+    animation-delay: 0.5s;
+}
+
+@keyframes dotAnimation {
+    0% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.view {
+    padding: 15px;
+    margin: 10px 15px;
+    background-color: beige;
+    font-size: 25px;
+    border: 2px solid black;
+    border-radius: 10px;
+    font-family: "Nunito", sans-serif;
+    transition: 0.4s ease-in;
+
+}
+
+.view:hover {
+    font-weight: 700;
+    background-color: #0c0313;
+    color: #fe3434c0;
+}
+
+.closebtn {
+position: absolute;
+right: 0%;
+top:0%;
+ background-color:rgb(247, 78, 48);
+ height: 50px;
+ width: 50px;
+ color: #ffd;
+ transition: 0.5s ease-out;
+}
+
+.closebtn:hover {
+    background-color: rgb(255, 0, 0);
+}
+
+.recipedets {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background-color: #24f778;
+    height: 80%;
+    width: 30%;
+    font-family: "Nunito", sans-serif;
+    font-size: 20px;
+    border: 2px solid rgb(27, 26, 26);
+    border-radius: 16px;
+    justify-content: center;
+    overflow-y: scroll;
+    
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: 1000;
+}
+
+.recipedets.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+.modal-backdrop.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.recipecontent {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease 0.1s;
+}
+
+.recipedets.show .recipecontent {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.navbar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    width: 50px;
+    background-color: #333;
+    color: white;
+    padding: 20px 0;
+    z-index: 100;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    transition: 0.3s ease-in-out;
+    overflow: hidden;
+}
+
+.navbar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.navbar li {
+    padding: 15px 25px;
+    font-family: "Nunito", sans-serif;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar li:hover {
+    width: 250px;
+    background-color: #f72463;
+}
+
+.navbar:hover {
+    width: 250px;
+}
+
+.navbar i {
+    width: 20px;
+    text-align: center;
+}
+
+.recipedets {
+    left: calc(50% + 125px); /* Adjust for navbar */
+    transform: translate(-50%, -50%) scale(0);
+}
+
+.modal-backdrop {
+    left: 250px;
+    width: calc(100% - 250px);
+}
+
+/* Styles for the new radio buttons */
+.dietary-options {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 25px; /* Adjust padding to align with other list items */
+    font-family: "Nunito", sans-serif;
+    font-size: 16px; /* Slightly smaller than list items for distinction */
+    color: white; /* Text color for radio button labels */
+    gap: 5px; /* Space between radio buttons */
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.radio-label input[type="radio"] {
+    margin-right: 8px; /* Space between radio button and its label */
+    width: auto; /* Override general input width */
+    height: auto; /* Override general input height */
+    transform: scale(1.2); /* Make radio button slightly larger */
+}
+
+/* Hide the original .jain class if it's no longer needed for a text input */
+/* .jain {
+    display: none;
+} */
